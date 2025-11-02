@@ -1,0 +1,283 @@
+/**client list header css starts**/
+
+.list_header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.list_header .btn{
+    display: inline-block;
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #242424;
+}
+
+/**client list header css ends**/
+
+
+
+/**client table section css starts**/
+.client_table_section .table{
+ 
+    --bs-table-bg :#242424 !important;
+    color: #fff !important;
+}
+.client_table_section .table thead th {
+    /* background-color: #007bff !important; */
+    background: #2d2d2d;
+    color: #bdbdbd !important;
+    padding: 12px 24px;
+}
+/* .client_table_section .table-hover{
+   
+    --bs-table-hover-bg: #666262!important;;
+} */
+
+.client_table_section thead th{
+    color: #fff !important;
+}
+.client_table_section tbody tr td{
+    color: #b4b2b2 !important;
+    padding: 12px 24px;
+}
+
+.active_status{
+    color: green !important;
+}
+.inactive_status{
+    color: red !important;
+}
+.action_wrapper{
+    display: flex;
+}
+.view-icon{
+    margin-right: 10px;
+}
+
+.edit-icon svg path {
+
+    fill: #b4b2b2 !important;
+}
+.view-icon svg path {
+    fill: #b4b2b2 !important;
+}
+.del-icon svg path {
+    fill: #b4b2b2 !important;
+}
+
+.table  {
+--bs-border-color: #323232 !important;
+}
+
+.edit-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.view-icon svg{
+    width: 20px;
+    height: 20px;
+}
+.del-icon svg{
+    width: 20px;
+    height: 20px;
+}
+
+table thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+   }
+   
+   table thead tr:last-child th:first-child {
+    border-bottom-left-radius: 0px;
+   }
+   
+   table thead tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+   }
+   
+   table thead tr:last-child th:last-child {
+    border-bottom-right-radius: 0px;
+   }
+   
+   table tbody tr:first-child td:first-child {
+    border-top-left-radius: 0px;
+   }
+   
+   table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+   }
+   
+   table tbody tr:first-child td:last-child {
+    border-top-right-radius: 0px;
+   }
+   
+   table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+   }
+
+   .table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/**client table section css ends**/
+
+
+/**upload popup css starts**/
+.save_btn a{
+    display: inline-block;
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #242424;
+    border-radius: 0.375rem;
+}
+.modal.show .modal-dialog {
+    background: #212529;
+}
+.modal-header {
+    background: #212529;
+    border-bottom: 1px solid #746e6e66;  
+}
+.modal-content  {
+    background: #212529; 
+    border: 1px solid #746e6e66;
+    border-radius: 0px;  
+}
+.pdf_popup .modal-body{
+    background: #212529; 
+    padding: 0 !important; 
+}
+
+.upload_popup .btn-close {
+  
+    background-image: url(../../assets/SVGs/cross-small.svg) !important;
+    background-size: 32px 32px;
+}
+/**upload popup css ends**/
+
+/******************************************************RESPONSIVE CSS*******************************************************/
+
+/*
+
+ * Table of Contents:
+
+ * 	   - Media Queries
+
+ *   0 - media screen and (max-width: 1170px)
+
+ *   1 - media screen and (max-width: 1152px)
+
+ *   2 - media screen and (max-width: 1024px)
+
+ *   3 - media screen and (max-width: 992px)
+
+ *   4 - media screen and (max-width: 800px)
+
+ *   5 - media screen and (max-width: 768px)
+
+ *   6 - media screen and (max-width: 728px)
+
+ *   7 - media screen and (max-width: 640px)
+
+ *   8 - media screen and (max-width: 500px)
+
+ *   9 - media screen and (max-width: 480px)
+
+ *  10 - media screen and (max-width: 414px)
+
+ *  11 - media screen and (max-width: 375px)
+
+ *  12 - media screen and (max-width: 360px)
+
+ *  13 - media screen and (max-width: 320px)
+
+---------------------------------------------------------------------- */
+@media screen and (max-width:1200px) {
+    .container {
+      padding: 0px 25px !important;
+    }
+  
+  }
+@media screen and (max-width:600px) {
+    .list_header{
+
+        flex-direction: column;
+    }
+    .list_header .common_heading h3{
+        margin-bottom: 15px !important;
+    }
+  }
+
+ 
+
+  /* Full-screen modal */
+.modal-fullscreen .modal-body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1); /* Light overlay */
+  }
+  
+  /* Responsive PDF Viewer */
+  .pdf-viewer {
+    width: 95%;
+    height: 90vh;
+    border: none;
+  }
+  
+
+  .pdf_popup .fade {
+    opacity: var(--bs-backdrop-opacity) !important;
+    background: #000000bd !important;
+}
+
+
+.pdf_popup .btn-close {
+    background-image: url(../../assets/SVGs/cross-small.svg) !important;
+    background-size: 30px 30px !important;
+    position: absolute;
+    right: -8px;
+    top: 20px;
+    z-index: 1000;
+    background: #525659;
+    border-radius: 50%;
+    opacity: 1;
+}
+
+.pdf_popup .modal-dialog {
+    position: relative;
+    width: auto;
+    margin-top: 0 !important;
+    pointer-events: none;
+}
+
+.pdf_popup  .modal-body {
+    padding: 0;
+    overflow: hidden; /* Prevents scrolling inside modal */
+  }
+  
+  .pdf_popup  .modal-dialog {
+    margin: 0; /* Ensures it stretches to full height */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  
+  .pdf_popup  .modal-content {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .pdf_popup  .modal-body {
+    flex-grow: 1;
+    display: flex;
+  }
+  
+  .pdf_popup  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  

@@ -1,0 +1,495 @@
+#sidebar {
+    min-width: 264px;
+    max-width: 264px;
+    background: #1e1f20;
+    color: #fff;
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+    padding: 0px 0px 0px 0px;
+    overflow: hidden;
+}
+
+#sidebar.active {
+    min-width: 70px;
+    max-width: 70px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.btn_Toggle {
+    padding: 8px;
+    background-color: transparent;
+    border: 0;
+}
+
+.sidebar_content {
+    padding: 60px 0px 0px 0px;
+}
+
+#sidebar.active .sidebar_content {
+    padding: 60px 0px 0px 4px;
+}
+
+.sidebar_content .btn_New-Chat {
+    background-color: #1a1a1c;
+    border: 0px;
+    color: #e3e3e3;
+    border-radius: 20px;
+    padding: 8px 12px;
+    margin: 0 8px 16px 6px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: normal;
+    /* opacity: 0.5; */
+}
+
+#sidebar.active .sidebar_content .btn_New-Chat {
+    margin: 0 8px 16px 0px;
+}
+
+.sidebar_content .btn_New-Chat span {
+    padding-right: 10px;
+}
+
+.sidebar_content .btn_New-Chat span.chat {
+    padding: 0px;
+}
+
+#sidebar.active .sidebar_content .btn_New-Chat span {
+    padding-right: 0px;
+}
+
+/* #sidebar.active .sidebar_content .btn_New-Chat span.chat {
+    display: none;
+} */
+
+.chat_history {
+    height: 581px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#sidebar.active .chat_history {
+    display: none;
+}
+
+#sidebar.active ul.components li {
+    font-size: 14px;
+}
+
+#sidebar.active ul.components li a {
+    padding: 10px 0;
+}
+
+#sidebar.active ul.components li a span {
+    margin-right: 0;
+    display: block;
+    font-size: 24px;
+}
+
+#sidebar.active .logo {
+    padding: 10px 0;
+}
+
+#sidebar.active .footer {
+    display: none;
+}
+
+#sidebar .logo {
+    display: block;
+    color: #fff;
+    font-weight: 900;
+    padding: 10px 30px;
+    -webkit-transition: 0.3s;
+    -o-transition: 0.3s;
+    transition: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sidebar .logo {
+        -webkit-transition: none;
+        -o-transition: none;
+        transition: none;
+    }
+}
+
+#sidebar ul.components {
+    padding: 100px 0px 0px;
+    -webkit-transition: 0.3s;
+    -o-transition: 0.3s;
+    transition: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sidebar ul.components {
+        -webkit-transition: none;
+        -o-transition: none;
+        transition: none;
+    }
+}
+
+#sidebar ul li {
+    font-size: 16px;
+}
+
+#sidebar ul li>ul {
+    margin-left: 10px;
+}
+
+#sidebar ul li>ul li {
+    font-size: 14px;
+}
+
+#sidebar ul li a {
+    padding: 8px 20px;
+    display: block;
+    color: #000;
+}
+
+#sidebar ul li a span {
+    margin-right: 15px;
+}
+
+@media (max-width: 991.98px) {
+    #sidebar ul li a span {
+        display: block;
+    }
+}
+
+#sidebar ul li a:hover {
+    color: #0246b6;
+}
+
+#sidebar ul li.active>a {
+    background: transparent;
+    color: #000;
+}
+
+@media (max-width: 991.98px) {
+    /* #sidebar {
+        min-width: 80px;
+        max-width: 80px;
+        text-align: center;
+        margin-left: -80px !important;
+    } */
+
+    #sidebar.active {
+        margin-left: 0 !important;
+    }
+}
+
+a[data-toggle="collapse"] {
+    position: relative;
+}
+
+.dropdown-toggle::after {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+
+@media (max-width: 991.98px) {
+    /* #sidebarCollapse span {
+        display: none;
+    } */
+
+    /* #sidebar.active {
+        min-width: 250px;
+        max-width: 250px;
+        text-align: center;
+    } */
+
+    #sidebar.active ul.components li a {
+        padding: 10px 10px;
+        display: flex;
+    }
+
+
+    #sidebar.active ul.components li a span {
+        margin-right: 10px;
+        display: block;
+        font-size: 18px;
+    }
+
+}
+
+.footer {
+    padding: 0 30px;
+}
+
+@media (max-width: 991.98px) {
+    .footer {
+        display: none;
+    }
+}
+
+#content {
+    width: 100%;
+    padding: 0;
+
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+}
+
+.btn.btn-primary {
+    background: #3e64ff;
+    border-color: #3e64ff;
+}
+
+.btn.btn-primary:hover, .btn.btn-primary:focus {
+    background: #3e64ff !important;
+    border-color: #3e64ff !important;
+}
+
+/*------master-page-css--------*/
+.main-container {
+    /* margin-top: 10px; */
+    overflow: hidden;
+    background-color: #131314;
+}
+
+.user-dropdown img {
+    height: 35px;
+    width: 35px;
+    border-radius: 30px;
+}
+
+.user-dropdown .btn-secondary {
+    background: transparent;
+    border: 0px;
+}
+
+.user-dropdown .btn-secondary:active {
+    background: transparent;
+    border: 0px;
+}
+
+
+
+.dropdown-content {
+    display: none;
+    text-align: left;
+}
+
+.dropdown-content a {
+    text-align: left;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.top-header .navbar {
+    background: #0246b6 !important;
+    margin-bottom: 0px !important;
+    padding: 0px 20px !important;
+}
+
+#sidebar {
+    box-shadow: 3px 0 10px #bdbaba !important;
+    /* margin-top: 45px; */
+}
+
+#sidebar a:hover {
+    background-color: #eff3f6;
+}
+
+.dropdown-content a {
+    font-size: 14px !important;
+    text-align: center !important;
+    padding: 3px !important;
+}
+
+.top-header .btn-primary {
+    background: transparent !important;
+    border: 0px !important;
+}
+
+.top-header i {
+    font-size: 21px;
+    position: relative;
+    left: 95px;
+}
+
+.right-arrow {
+    position: absolute;
+    right: 0px;
+}
+
+#sidebar {
+    overflow: hidden;
+    height: 100vh;
+}
+
+#sidebar.active ul.components li a {
+    padding: 10px 10px;
+    display: flex;
+}
+
+#sidebar.active ul.components li a span {
+    margin-right: 10px;
+    display: block;
+    font-size: 18px;
+}
+
+/* Scroller CSS Starts */
+.chat_history::-webkit-scrollbar, ::-webkit-scrollbar-corner {
+    background: transparent;
+    height: 12px;
+    width: 12px;
+}
+
+.chat_history::-webkit-scrollbar-button {
+    height: 0;
+    width: 0;
+}
+
+.chat_history::-webkit-scrollbar, ::-webkit-scrollbar-corner {
+    background: transparent;
+    height: 12px;
+    width: 12px;
+}
+
+.chat_history:hover::-webkit-scrollbar-thumb {
+    color: #80868b;
+}
+
+.chat_history::-webkit-scrollbar-thumb {
+    background: content-box currentColor;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #dadce0;
+    min-height: 48px;
+    min-width: 48px;
+}
+
+/* Scroller CSS Ends */
+
+/******************************************************RESPONSIVE CSS*******************************************************/
+/*
+
+ * Table of Contents:
+
+ * 	   - Media Queries
+
+@media screen and (max-width: 1170px){
+}
+
+@media screen and (max-width: 1152px){
+} 
+
+@media screen and (max-width: 1024px){
+}
+
+@media screen and (max-width: 992px){
+}
+
+@media screen and (max-width: 800px){
+}
+
+@media screen and (max-width: 768px){
+}
+
+@media screen and (max-width: 728px){
+}
+
+@media screen and (max-width: 640px){
+}
+
+@media screen and (max-width: 500px){
+}
+
+@media screen and (max-width: 480px){
+}
+
+@media screen and (max-width: 414px){
+}
+
+@media screen and (max-width: 375px){
+}
+
+@media screen and (max-width: 360px){
+}
+
+@media screen and (max-width: 320px){
+}
+
+---------------------------------------------------------------------- */
+
+@media screen and (max-width: 959px) {
+    #sidebar {
+        min-width: 0px;
+        max-width: 0px;
+    }
+
+    #sidebar.active {
+        min-width: 815px;
+        max-width: 815px;
+        text-align: left;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 5;
+    }
+
+    #sidebar.active .sidebar_content .btn_New-Chat span {
+        padding-right: 8px !important;
+    }
+
+    /* #sidebar.active .sidebar_content .btn_New-Chat {
+        display: none;
+    } */
+
+    #sidebar.active .chat_history {
+        display: block;
+    }
+
+
+    #sidebar.active .sidebar_content {
+        padding: 72px 0px 0px 4px;
+
+    }
+
+    .chat_history {
+        overflow-x: hidden;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    #sidebar.active {
+        min-width: 500px;
+        max-width: 500px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #sidebar.active {
+        min-width: 300px;
+        max-width: 300px;
+    }
+}
+
+.userDetails {
+    padding: 10px 15px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}

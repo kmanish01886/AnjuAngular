@@ -1,0 +1,154 @@
+<main class="bg-color">
+  <!--clients page starts-->
+
+  <!--client list header starts-->
+  <section class="list_header_section pt-5 pb-4">
+    <div class="container-fluid">
+      <div class="list_header">
+        <div class="common_heading">
+          <h3 class="m-0">Clients
+            <span>({{Clients.length}})</span>
+          </h3>
+        </div>
+        <div class="btn"><a data-bs-toggle="modal" data-bs-target="#newclientModal">+ New Client</a></div>
+      </div>
+    </div>
+  </section>
+  <!--client list header ends-->
+
+  <!--client table section starts-->
+  <section class="client_table_section py-1">
+    <div class="container-fluid">
+      <div class="table-responsive">
+        <table class="table table-stripedd table-hoverr">
+          <thead>
+            <tr>
+              <th scope="col" width="30%">Client</th>
+              <th scope="col" width="20%">Users</th>
+              <th scope="col" width="15%">Conversations</th>
+              <!-- <th scope="col" width="15%">Status</th> -->
+              <th scope="col" width="15%">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let items of Clients">
+              <td>{{items.ClientName}}</td>
+              <td class="users">
+                <span style="cursor:pointer" (click)="redirectToUser(items.client_id)">{{items.TotalUsers}}</span>
+              </td>
+              <td>{{items.TotalConversations}}</td>
+              <!-- <td><div
+                  [ngClass]="items.Status ? 'active_status' : 'inactive_status' ">{{items.Status?
+                  'Active':'In Active'}}</div></td>-->
+              <td>
+                <div class="edit-icon">
+                  <a data-bs-toggle="modal" data-bs-target="#newclientModal" (click)="EditClients(items.client_id)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M13.3369 3.62981C14.5075 2.45736 16.4063 2.45664 17.5779 3.62821L20.0697 6.12006C21.2313 7.28164 21.2434 9.16211 20.0968 10.3385L10.8637 19.8118C10.1111 20.5839 9.07893 21.0193 8.00114 21.0192L5.24899 21.0191C3.82761 21.0191 2.69248 19.8342 2.75226 18.413L2.87041 15.604C2.91254 14.6023 3.32884 13.653 4.03693 12.9438L13.3369 3.62981ZM16.1648 5.04349C15.7742 4.65297 15.1413 4.65321 14.7511 5.04403L13.2646 6.53272L17.1887 10.4568L18.6656 8.9415C19.0478 8.54936 19.0438 7.92254 18.6566 7.53535L16.1648 5.04349ZM5.45115 14.3581L11.8515 7.94801L15.7927 11.8892L9.43249 18.4148C9.05621 18.8008 8.54012 19.0185 8.00122 19.0185L5.24908 19.0184C4.9648 19.0184 4.73778 18.7814 4.74973 18.4971L4.86789 15.6881C4.88895 15.1873 5.0971 14.7126 5.45115 14.3581ZM20.5147 20.9459C21.0668 20.9459 21.5143 20.4981 21.5143 19.9456C21.5143 19.3931 21.0668 18.9452 20.5147 18.9452H14.393C13.8409 18.9452 13.3934 19.3931 13.3934 19.9456C13.3934 20.4981 13.8409 20.9459 14.393 20.9459H20.5147Z"
+                        fill="white" />
+                    </svg>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <!--client table section ends-->
+
+  <!--clients page ends-->
+
+  <!--new client popup starts-->
+  <div class="new_client_popup">
+    <!-- Modal -->
+    <div class="modal fade" id="newclientModal" tabindex="-1" data-bs-backdrop="static"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">{{this.client_id==0 ?
+              'Add Client' : 'Update Client'}}</h5>
+            <button type="button" class="btn-close" id="btnclose" data-bs-dismiss="modal" aria-label="Close"
+              (click)="clear()"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3">
+              <label class="col-sm-4 col-form-label">Logo</label>
+              <div class="col-sm-8">
+                <div class="file-wrapper">
+                  <div class="image--uploader">
+                    <div class="logo--image">
+                      <img *ngIf="selectedFile && !logoPreview" [src]="selectedFile" alt="">
+                      <img *ngIf="logoPreview" [src]="logoPreview" alt="Logo Preview">
+                    </div>
+                    <div>
+                      <input type="file" class="form-control" #input (change)="onFileSelected($event, 'logo')"
+                        accept=".jpg, .png">
+                      <img *ngIf="!selectedFile" src="../../assets/Images/upload.png" class="upload-icon" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="row mb-3">
+              <label class="col-sm-4 col-form-label">Background Image</label>
+              <div class="col-sm-8">
+                <div class="file-wrapper">
+                  <div class="image--uploader">
+                    <div class="logo--image">
+                      <img *ngIf="backgroundFile && !backgroundPreview" [src]="backgroundFile" alt="">
+                      <img *ngIf="backgroundPreview" [src]="backgroundPreview" alt="Background Preview">
+                    </div>
+                    <div>
+                      <input type="file" class="form-control" (change)="onFileSelected($event, 'background')"
+                        accept=".jpg, .png">
+                      <img *ngIf="!this.backgroundFile" src="../../assets/Images/upload.png" class="upload-icon" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label class="col-sm-4 col-form-label">Name</label>
+              <div class="col-sm-8">
+                <input class="form-control" type="text" [(ngModel)]="model.name">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-4 col-form-label">Header Title</label>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" value="" [(ngModel)]="model.Title">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-sm-4 col-form-label">Prompt Header</label>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" [(ngModel)]="model.promptHeader">
+              </div>
+            </div>
+
+
+            <div class="mb-3 row">
+              <label class="col-sm-4 col-form-label">Active</label>
+              <div class="col-sm-8">
+                <input class="form-check-input" type="checkbox" [(ngModel)]="model.status">
+              </div>
+            </div>
+            <div class="save_btn text-end"><a href="javascript:void(0)" (click)="AddUpdateClients()">{{this.client_id ==
+                0 ? 'Save'
+                :'Update'}}</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--new client popup ends-->
+</main>

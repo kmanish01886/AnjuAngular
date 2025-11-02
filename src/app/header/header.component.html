@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary d-none">
+    <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <!-- <a class="nav-link active" aria-current="page" href="#" data-bs-toggle="dropdown"
+                        aria-expanded="false"> -->
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <div class="account">
+                            Q
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- <div class="dropdown">
+    <a class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="account">
+            Q
+        </div>
+
+    </a>
+
+
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Logout</a></li>
+    </ul>
+</div> -->
+
+<div class="header_flex sticky-top">
+    <img class="cii_logo" [src]="clientDetails ? clientDetails.Logo : '../../assets/Images/AI Logo.png'" alt="">
+    <div style="width: 35%;">
+        <h3 style="color: white;">{{clientDetails.Title}}</h3>
+    </div>
+
+    <div class="dropdown">
+
+        <a class="btn account" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <!-- <img src="../../../assets/Images/profile.png" style="width: 100%; border-radius: 50%;height: 35px;" alt=""> -->
+            <img src="{{userProfile}}" style="width: 100%; border-radius: 50%;height: 35px;" alt="">
+        </a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/clients">Clients</a></li>
+            <!-- <li><a class="dropdown-item" routerLink="/new-client">Users</a></li> -->
+            <li><a class="dropdown-item" routerLink="/knowledge-base">Knowledge Base</a></li>
+            <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+        </ul>
+    </div>
+
+</div>

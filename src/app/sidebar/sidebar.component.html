@@ -1,0 +1,41 @@
+<button type="button" id="sidebarCollapse" style="position: absolute;top: 0;left: 14px;top: 12px; z-index: 10;"
+    (click)="toggleMenu()" class="btn btn_Toggle">
+    <span class="sr-only">
+        <img src="../../../assets/Images/menu.png" alt="" height="20px" width="20px">
+    </span>
+</button>
+
+
+
+<div class="wrapper d-flex align-items-stretch">
+    <nav id="sidebar" [class.active]="!classApplied">
+        <div class="sidebar_content">
+            <div class="userDetails">
+                <div>
+                    <!-- <img src="../../assets/Images/profile.png" style="height: 35px;"> -->
+                    <img src="{{userProfile}}" style="height: 50px; border-radius: 50%;">
+                </div>
+                <div>
+                    <h4 *ngIf="classApplied" style="font-size: 16px;margin-bottom: 5px;line-height: 18px;">{{ userName
+                        }}</h4>
+                    <h6 *ngIf="classApplied" style="font-size: 14px;">{{ userEmail }}</h6>
+                </div>
+
+            </div>
+            <button class="btn_New-Chat" (click)="NewChat()">
+                <span><img src="../../../assets/SVGs/plus_icon.svg" alt="" height="12px" width="12px"></span>
+                <span class="chat" *ngIf="classApplied">New Chat</span>
+            </button>
+            <div class="chat_history">
+                <app-history></app-history>
+            </div>
+        </div>
+    </nav>
+    <div id="content" class="main-container">
+        <div class="container-fluid" style="padding: 0px; height: 100vh; overflow: auto;">
+            <app-header></app-header>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+

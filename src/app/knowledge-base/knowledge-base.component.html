@@ -1,0 +1,261 @@
+<!--knowledge page starts-->
+
+<!--client list header starts-->
+<section class="list_header_section pt-5 pb-4">
+  <div class="container-fluid">
+    <div class="list_header">
+      <div class="common_heading">
+        <h3 class="m-0">Knowledge Base <span>({{knowledgeCount}})</span></h3>
+      </div>
+      <div class="btn"><a data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</a></div>
+    </div>
+  </div>
+</section>
+<!--client list header ends-->
+
+<!--client table section starts-->
+<section class="client_table_section py-1">
+  <div class="container-fluid">
+    <div class="table-responsive">
+      <table class="table table-stripedd table-hoverr">
+        <thead>
+          <tr>
+            <th scope="col" width="40%">File</th>
+            <th scope="col" width="20%">Upload On</th>
+            <th scope="col" width="20%">Type</th>
+            <th scope="col" width="20%">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let knowledge of knowledgeBaseData">
+            <td>{{knowledge.FileName }}</td>
+            <td>{{ knowledge.createdOn | date: 'dd MMM yyyy HH:mm' }}</td>
+
+
+            <td>General</td>
+            <td>
+              <div class="action_wrapper">
+                <div class="view-icon"><a (click)="openPdf(knowledge.FilePath)"><svg width="18" height="14"
+                      viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8.99888 9.99775C10.6551 9.99775 11.9978 8.65511 11.9978 6.99888C11.9978 5.34264 10.6551 4 8.99888 4C7.34264 4 6 5.34264 6 6.99888C6 8.65511 7.34264 9.99775 8.99888 9.99775Z"
+                        fill="white" />
+                      <path
+                        d="M17.4501 5.06332C16.2873 3.16952 13.6423 -0.0078125 8.99998 -0.0078125C4.35771 -0.0078125 1.71269 3.16952 0.549868 5.06332C-0.183289 6.24915 -0.183289 7.74752 0.549868 8.93339C1.71269 10.8272 4.35771 14.0045 8.99998 14.0045C13.6423 14.0045 16.2873 10.8272 17.4501 8.93339C18.1833 7.74752 18.1833 6.24915 17.4501 5.06332ZM8.99998 11.4967C6.51564 11.4967 4.50165 9.48268 4.50165 6.99834C4.50165 4.51399 6.51564 2.50001 8.99998 2.50001C11.4843 2.50001 13.4983 4.51399 13.4983 6.99834C13.4958 9.48166 11.4833 11.4942 8.99998 11.4967Z"
+                        fill="white" />
+                    </svg></a>
+                </div>
+                <div class="del-icon"><a (click)="deleteKnowledgeBase(this.clientID, knowledge.FileName)"><svg
+                      width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M14.75 2.99999H12.425C12.0662 1.25518 10.5313 0.00225 8.74998 0H7.24996C5.46863 0.00225 3.93378 1.25518 3.57498 2.99999H1.24999C0.835777 2.99999 0.5 3.33577 0.5 3.74998C0.5 4.16419 0.835777 4.5 1.24999 4.5H1.99998V14.25C2.00247 16.32 3.67995 17.9975 5.74999 18H10.25C12.32 17.9975 13.9975 16.32 14 14.25V4.5H14.75C15.1642 4.5 15.5 4.16422 15.5 3.75001C15.5 3.3358 15.1642 2.99999 14.75 2.99999ZM7.25 12.75C7.25 13.1642 6.91422 13.5 6.50001 13.5C6.08577 13.5 5.74999 13.1642 5.74999 12.75V8.25001C5.74999 7.8358 6.08576 7.50002 6.49998 7.50002C6.91419 7.50002 7.24996 7.8358 7.24996 8.25001V12.75H7.25ZM10.25 12.75C10.25 13.1642 9.91421 13.5 9.5 13.5C9.08579 13.5 8.75001 13.1642 8.75001 12.75V8.25001C8.75001 7.8358 9.08579 7.50002 9.5 7.50002C9.91421 7.50002 10.25 7.8358 10.25 8.25001V12.75ZM5.12825 2.99999C5.44726 2.10171 6.29677 1.50114 7.25 1.49998H8.75001C9.70324 1.50114 10.5528 2.10171 10.8718 2.99999H5.12825Z"
+                        fill="white" />
+                    </svg></a>
+
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- <tr>
+            <td>Resume.pdf</td>
+            <td>5th Feb 2025, 11:15</td>
+            <td>Personal</td>
+            <td>
+              <div class="action_wrapper">
+                <div class="view-icon"><a href="javascript:void(0)"><svg width="18" height="14" viewBox="0 0 18 14"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8.99888 9.99775C10.6551 9.99775 11.9978 8.65511 11.9978 6.99888C11.9978 5.34264 10.6551 4 8.99888 4C7.34264 4 6 5.34264 6 6.99888C6 8.65511 7.34264 9.99775 8.99888 9.99775Z"
+                        fill="white" />
+                      <path
+                        d="M17.4501 5.06332C16.2873 3.16952 13.6423 -0.0078125 8.99998 -0.0078125C4.35771 -0.0078125 1.71269 3.16952 0.549868 5.06332C-0.183289 6.24915 -0.183289 7.74752 0.549868 8.93339C1.71269 10.8272 4.35771 14.0045 8.99998 14.0045C13.6423 14.0045 16.2873 10.8272 17.4501 8.93339C18.1833 7.74752 18.1833 6.24915 17.4501 5.06332ZM8.99998 11.4967C6.51564 11.4967 4.50165 9.48268 4.50165 6.99834C4.50165 4.51399 6.51564 2.50001 8.99998 2.50001C11.4843 2.50001 13.4983 4.51399 13.4983 6.99834C13.4958 9.48166 11.4833 11.4942 8.99998 11.4967Z"
+                        fill="white" />
+                    </svg></a>
+                </div>
+                <div class="del-icon"><a href="javascript:void(0)"><svg width="16" height="18" viewBox="0 0 16 18"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M14.75 2.99999H12.425C12.0662 1.25518 10.5313 0.00225 8.74998 0H7.24996C5.46863 0.00225 3.93378 1.25518 3.57498 2.99999H1.24999C0.835777 2.99999 0.5 3.33577 0.5 3.74998C0.5 4.16419 0.835777 4.5 1.24999 4.5H1.99998V14.25C2.00247 16.32 3.67995 17.9975 5.74999 18H10.25C12.32 17.9975 13.9975 16.32 14 14.25V4.5H14.75C15.1642 4.5 15.5 4.16422 15.5 3.75001C15.5 3.3358 15.1642 2.99999 14.75 2.99999ZM7.25 12.75C7.25 13.1642 6.91422 13.5 6.50001 13.5C6.08577 13.5 5.74999 13.1642 5.74999 12.75V8.25001C5.74999 7.8358 6.08576 7.50002 6.49998 7.50002C6.91419 7.50002 7.24996 7.8358 7.24996 8.25001V12.75H7.25ZM10.25 12.75C10.25 13.1642 9.91421 13.5 9.5 13.5C9.08579 13.5 8.75001 13.1642 8.75001 12.75V8.25001C8.75001 7.8358 9.08579 7.50002 9.5 7.50002C9.91421 7.50002 10.25 7.8358 10.25 8.25001V12.75ZM5.12825 2.99999C5.44726 2.10171 6.29677 1.50114 7.25 1.49998H8.75001C9.70324 1.50114 10.5528 2.10171 10.8718 2.99999H5.12825Z"
+                        fill="white" />
+                    </svg></a>
+
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Resume.pdf</td>
+            <td>5th Feb 2025, 11:15</td>
+            <td>General</td>
+            <td>
+              <div class="action_wrapper">
+                <div class="view-icon"><a href="javascript:void(0)"><svg width="18" height="14" viewBox="0 0 18 14"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8.99888 9.99775C10.6551 9.99775 11.9978 8.65511 11.9978 6.99888C11.9978 5.34264 10.6551 4 8.99888 4C7.34264 4 6 5.34264 6 6.99888C6 8.65511 7.34264 9.99775 8.99888 9.99775Z"
+                        fill="white" />
+                      <path
+                        d="M17.4501 5.06332C16.2873 3.16952 13.6423 -0.0078125 8.99998 -0.0078125C4.35771 -0.0078125 1.71269 3.16952 0.549868 5.06332C-0.183289 6.24915 -0.183289 7.74752 0.549868 8.93339C1.71269 10.8272 4.35771 14.0045 8.99998 14.0045C13.6423 14.0045 16.2873 10.8272 17.4501 8.93339C18.1833 7.74752 18.1833 6.24915 17.4501 5.06332ZM8.99998 11.4967C6.51564 11.4967 4.50165 9.48268 4.50165 6.99834C4.50165 4.51399 6.51564 2.50001 8.99998 2.50001C11.4843 2.50001 13.4983 4.51399 13.4983 6.99834C13.4958 9.48166 11.4833 11.4942 8.99998 11.4967Z"
+                        fill="white" />
+                    </svg></a>
+                </div>
+                <div class="del-icon"><a href="javascript:void(0)"><svg width="16" height="18" viewBox="0 0 16 18"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M14.75 2.99999H12.425C12.0662 1.25518 10.5313 0.00225 8.74998 0H7.24996C5.46863 0.00225 3.93378 1.25518 3.57498 2.99999H1.24999C0.835777 2.99999 0.5 3.33577 0.5 3.74998C0.5 4.16419 0.835777 4.5 1.24999 4.5H1.99998V14.25C2.00247 16.32 3.67995 17.9975 5.74999 18H10.25C12.32 17.9975 13.9975 16.32 14 14.25V4.5H14.75C15.1642 4.5 15.5 4.16422 15.5 3.75001C15.5 3.3358 15.1642 2.99999 14.75 2.99999ZM7.25 12.75C7.25 13.1642 6.91422 13.5 6.50001 13.5C6.08577 13.5 5.74999 13.1642 5.74999 12.75V8.25001C5.74999 7.8358 6.08576 7.50002 6.49998 7.50002C6.91419 7.50002 7.24996 7.8358 7.24996 8.25001V12.75H7.25ZM10.25 12.75C10.25 13.1642 9.91421 13.5 9.5 13.5C9.08579 13.5 8.75001 13.1642 8.75001 12.75V8.25001C8.75001 7.8358 9.08579 7.50002 9.5 7.50002C9.91421 7.50002 10.25 7.8358 10.25 8.25001V12.75ZM5.12825 2.99999C5.44726 2.10171 6.29677 1.50114 7.25 1.49998H8.75001C9.70324 1.50114 10.5528 2.10171 10.8718 2.99999H5.12825Z"
+                        fill="white" />
+                    </svg></a>
+
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Resume.pdf</td>
+            <td>5th Feb 2025, 11:15</td>
+            <td>Personal</td>
+            <td>
+              <div class="action_wrapper">
+                <div class="view-icon"><a href="javascript:void(0)"><svg width="18" height="14" viewBox="0 0 18 14"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8.99888 9.99775C10.6551 9.99775 11.9978 8.65511 11.9978 6.99888C11.9978 5.34264 10.6551 4 8.99888 4C7.34264 4 6 5.34264 6 6.99888C6 8.65511 7.34264 9.99775 8.99888 9.99775Z"
+                        fill="white" />
+                      <path
+                        d="M17.4501 5.06332C16.2873 3.16952 13.6423 -0.0078125 8.99998 -0.0078125C4.35771 -0.0078125 1.71269 3.16952 0.549868 5.06332C-0.183289 6.24915 -0.183289 7.74752 0.549868 8.93339C1.71269 10.8272 4.35771 14.0045 8.99998 14.0045C13.6423 14.0045 16.2873 10.8272 17.4501 8.93339C18.1833 7.74752 18.1833 6.24915 17.4501 5.06332ZM8.99998 11.4967C6.51564 11.4967 4.50165 9.48268 4.50165 6.99834C4.50165 4.51399 6.51564 2.50001 8.99998 2.50001C11.4843 2.50001 13.4983 4.51399 13.4983 6.99834C13.4958 9.48166 11.4833 11.4942 8.99998 11.4967Z"
+                        fill="white" />
+                    </svg></a>
+                </div>
+                <div class="del-icon"><a href="javascript:void(0)"><svg width="16" height="18" viewBox="0 0 16 18"
+                      fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M14.75 2.99999H12.425C12.0662 1.25518 10.5313 0.00225 8.74998 0H7.24996C5.46863 0.00225 3.93378 1.25518 3.57498 2.99999H1.24999C0.835777 2.99999 0.5 3.33577 0.5 3.74998C0.5 4.16419 0.835777 4.5 1.24999 4.5H1.99998V14.25C2.00247 16.32 3.67995 17.9975 5.74999 18H10.25C12.32 17.9975 13.9975 16.32 14 14.25V4.5H14.75C15.1642 4.5 15.5 4.16422 15.5 3.75001C15.5 3.3358 15.1642 2.99999 14.75 2.99999ZM7.25 12.75C7.25 13.1642 6.91422 13.5 6.50001 13.5C6.08577 13.5 5.74999 13.1642 5.74999 12.75V8.25001C5.74999 7.8358 6.08576 7.50002 6.49998 7.50002C6.91419 7.50002 7.24996 7.8358 7.24996 8.25001V12.75H7.25ZM10.25 12.75C10.25 13.1642 9.91421 13.5 9.5 13.5C9.08579 13.5 8.75001 13.1642 8.75001 12.75V8.25001C8.75001 7.8358 9.08579 7.50002 9.5 7.50002C9.91421 7.50002 10.25 7.8358 10.25 8.25001V12.75ZM5.12825 2.99999C5.44726 2.10171 6.29677 1.50114 7.25 1.49998H8.75001C9.70324 1.50114 10.5528 2.10171 10.8718 2.99999H5.12825Z"
+                        fill="white" />
+                    </svg></a>
+
+                </div>
+              </div>
+            </td>
+          </tr> -->
+
+
+
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!--client table section ends-->
+
+
+<!--upload popup starts-->
+<div class="upload_popup">
+  <!-- Modal -->
+  <div class="modal fade" id="uploadModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="exampleModalLabel"
+    aria-hidden="true" #fileUploadModal>
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Knowledge Base file</h5>
+          <button (click)="clear()" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">File name</label>
+            <div class="col-sm-9">
+              <input class="form-control" type="file" id="formFile" (change)="onFileSelected($event)"
+                accept="application/pdf" #fileInput>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-12">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1"
+                  [(ngModel)]="selectedOption">
+                <label class="form-check-label" for="inlineRadio1">General</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2"
+                  [(ngModel)]="selectedOption">
+                <label class="form-check-label" for="inlineRadio2">Personal</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- User List Wrapper: Show only when "Personal" is selected -->
+          <div class="row mb-3 user_list_wrapper" *ngIf="selectedOption === 'option2'">
+            <!-- <div class="col-md-12">
+              <label for="inputState" class="form-label">User List</label>
+              <select id="inputState" class="form-select">
+                <option selected>Select user</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+              </select>
+            </div> -->
+
+            <!-- <select id="inputState" class="form-select">
+              <option selected>Select user</option>
+              <option *ngFor="let user of userlist" [value]="user.UserId">
+                {{ user.UserName }}
+              </option>
+            </select> -->
+
+            <ng-multiselect-dropdown [placeholder]="'custom placeholder'" [settings]="dropdownSettings"
+              [data]="this.userlist" [(ngModel)]="selectedUsers">
+            </ng-multiselect-dropdown>
+          </div>
+
+
+
+          <div class="save_btn text-end">
+            <div *ngIf="uploadProgress !== null">
+              <div class="d-flex align-items-center">
+                <div class="spinner-border text-secondary me-2" role="status">
+                  <span class="visually-hidden">Uploading...</span>
+                </div>
+                <span>{{ uploadProgress }}%</span>
+              </div>
+            </div>
+
+
+
+
+            <button class="btn btn-primary" (click)="onUpload()" [disabled]="!selectedFile">Save</button>
+          </div>
+          <!-- <p *ngIf="uploadProgress">Upload Progress: {{ uploadProgress }}%</p>
+            <p *ngIf="uploadMessage">{{ uploadMessage }}</p> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!--upload popup ends-->
+
+
+<!--pdf popup starts-->
+<div class="pdf_popup">
+  <!-- Modal -->
+  <div class="modal fade" id="pdfGmailModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+    tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl m-o mx-auto">
+      <div class="modal-content">
+        <div class="modal-header p-0">
+          <!-- <h5 class="modal-title" id="exampleModalLabel">{{KnowledgeName}}</h5> -->
+          <button (click)="closeModal()" type="button" class="btn-close" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <iframe *ngIf="sanitizedFilePath" [src]="sanitizedFilePath" width="100%" [height]="iframeHeight"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--pdf popup ends-->

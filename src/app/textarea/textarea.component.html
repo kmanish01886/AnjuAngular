@@ -1,0 +1,19 @@
+<div>
+<div class="chat_prompt">
+    <div class="prompt_flex">
+        <div class="prompt_inner">
+            <textarea [(ngModel)]="query"  (keyup.enter)="onSubmit()" placeholder="Type your query here (Shift + Enter for new line)"></textarea>
+        </div>
+        <!-- <button class="btn_Mic">
+            <img src="../../../assets/SVGs/mic_icon.svg" alt="" height="24px" width="24px">
+        </button> -->
+
+        <button class="btn_Send" (click)="onSubmit()">
+            <img src="../../../assets/SVGs/send_icon.svg" alt="" height="24px"  width="24px">
+        </button>
+    </div>
+</div>
+</div>
+  
+
+

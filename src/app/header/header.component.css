@@ -1,0 +1,64 @@
+.header_flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* padding-left: 20px; */
+    padding: 5px 20px;
+    background-color: #131314;
+}
+
+.header_flex .cii_logo {
+    height: 48px;
+    width: 105px;
+}
+
+/* .dropdown {
+    height: 48px;
+} */
+
+.account {
+    /* color: #fff;
+    background-color: #5c6bc0;
+    background-size: 32px 32px; */
+    border-radius: 50%;
+    border: 0px;
+    height: 32px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px;
+    /* position: fixed; */
+    top: 20px;
+    right: 20px;
+}
+
+.dropdown-menu {
+    background-color: #1e1f20;
+
+}
+
+.dropdown-menu .dropdown-item {
+    color: #e3e3e3;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: #444746;
+}
+
+@media screen and (max-width:767px) {
+    .header_flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        padding-left: 20px;
+    }
+
+    .header_flex h3 {
+        font-size: 17px;
+    }
+    .header_flex .cii_logo {
+        height: 40px;
+        width: 70px;
+    }
+}

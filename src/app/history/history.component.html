@@ -1,0 +1,44 @@
+
+
+<section class="recent">
+  <h6>Recent</h6>
+  <ul>
+    <li *ngFor="let site of websites" (click)="selectWebsite(site.ConversationId)" [ngClass]="{'active-background': site.ConversationId === selectedWebsiteId}" >
+      <a>
+          <img src="../../../assets/Images/message.png" alt="">
+          <p class="history">{{ site.ConversationTopic }}</p>
+      </a>
+    
+      <!-- Default dropend button -->
+      <div class="btn-group dropend btn_More">
+          <button type="button" class="btn btn_More-menu" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="../../../assets/Images/dropend_icon.png" alt="">
+          </button>
+          <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">
+                      <span>
+                          <img src="../../../assets/Images/push-pin.png" alt="">
+                      </span> Pin
+                  </a>
+              </li>
+              <li><a class="dropdown-item" href="#">
+                      <span>
+                          <img src="../../../assets/Images/edit.png" alt="">
+                      </span> Rename
+                  </a>
+              </li>
+              <li class="divider">
+              </li>
+              <li><a class="dropdown-item" href="#">
+                      <span>
+                          <img src="../../../assets/Images/Delete (White).png" alt="">
+                      </span> Delete
+                  </a>
+              </li>
+          </ul>
+      </div>
+    
+    </li>
+  </ul>
+</section>
+

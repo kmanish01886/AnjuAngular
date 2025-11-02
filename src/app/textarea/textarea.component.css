@@ -1,0 +1,96 @@
+@media screen and (max-width: 875px) {
+    .chat_prompt {
+        max-width: none;
+        left: 0;
+        right: 0;
+        margin: 0 auto 15px;
+        width: 95%;
+    }
+
+    .prompt_inner {
+        width: 85%;
+    }
+}
+
+
+/* chat_prompt CSS Starts */
+.chat_prompt {
+    margin-top: 0px;
+    margin-bottom: 35px;
+    min-height: 50px;
+    z-index: 2;
+    background-color: #1e1f20;
+    border-radius: 32px;
+    max-width: 830px;
+    padding: 0 18px 0;
+    display: inline-flex;
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+}
+
+.chat_prompt:focus {
+    background-color: #131314;
+}
+
+.prompt_inner {
+    overflow: hidden;
+    /* background-color: #1e1f20; */
+    width: 88%;
+    box-shadow: inset 0 0 0 1px transparent;
+}
+
+.prompt_flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.prompt_inner {
+    padding: 20px 51px 0px 5px;
+    line-height: 20px;
+}
+
+.prompt_inner textarea {
+    background-color: transparent;
+    border: 0;
+    width: 100%;
+    font-size: 1rem;
+    padding: 0;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: #e3e3e3;
+    resize: none;
+}
+
+.prompt_inner textarea:focus {
+    outline: none;
+}
+
+.btn_Mic {
+    background-color: transparent;
+    border: 0;
+}
+
+.btn_Send {
+    background-color: transparent;
+    border: 0;
+}
+
+/* chat_prompt CSS Ends */
+
+@media screen and (max-width:767px) {
+    .prompt_inner {
+        padding: 12px 0px 0px 13px !important;
+        line-height: 15px;
+    }
+    .prompt_inner textarea {
+        font-size: 14px !important;
+    }
+
+    .chat_prompt {
+        width: 95% !important;
+    }
+}

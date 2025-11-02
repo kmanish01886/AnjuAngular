@@ -1,0 +1,72 @@
+
+
+<div #scrollContainer class="chat_window prompt_scroller">
+    <div class="chat_inner">
+        <div class="prompt_response_area" >
+            
+            <div class="prompt_response_section" *ngIf="conversations && conversations.length > 0;">
+                  <div *ngFor="let convo of conversations; let i = index">
+                <div class="asked_question" *ngIf="convo.By === 'User'">
+                    <div class="profile">
+                      <img src="{{userProfile}}" alt="">
+                    </div>
+                    <div class="question">
+                              <p [innerHTML]="convo.Conversation"></p>
+                    </div>
+                </div>
+               
+               
+                <div class="ai_answer" *ngIf="convo.By === 'AI'">
+                    <div class="ai_icon">
+                      <div *ngIf="isLoading && convo === conversations[conversations.length - 1]" class="loading-panel">
+                        <div class="spinner-border text-primary" role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                      </div>
+                      <img src="../../../assets/Images/AI Logo.png" alt="">
+                    </div>
+                    <div class="answer">
+                          <p [innerHTML]="replaceHtmlCharacters(convo.Conversation)"></p>
+                    </div>
+                  </div>
+                  
+           
+            </div>
+            </div>
+           
+            <div *ngIf="isLoading" class="loading-panel">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                  <span>initial, inherit, revert, revert-layer, unset,  </span>
+                  <span>inherit</span>
+                  <span>initial</span>
+                  <span>initial</span>
+                  <span>initial</span>
+                </div>
+              </div>
+        </div>
+
+       
+         <div class="titleDiv" *ngIf="showTitle">
+          <h2  style="color: white;text-align: center;margin-bottom: 25px;"> {{clientDetails.PromptHeader}} </h2>
+          <div class="prompt_inner">
+            <app-textarea (userQuery)="onUserQuery($event)"></app-textarea>
+        </div>
+        </div>
+        <div *ngIf="textArea">
+          <app-textarea (userQuery)="onUserQuery($event)"></app-textarea>
+        </div>
+     
+       
+    </div>
+   
+    </div>
+
+  
+
+
+    
+ 
+      
+    
+    

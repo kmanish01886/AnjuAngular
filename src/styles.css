@@ -1,0 +1,181 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+ul,
+li,
+ol,
+span.form-control,
+.form-label.form-label,
+label,
+button,
+select,
+input,
+option,
+::placeholder,
+.form-select {
+
+  color: #fff !important;
+}
+
+.bg-color{
+    background: #131314;
+    height: 100vh;
+}
+
+
+a {
+  text-decoration: none !important;
+  -webkit-transition: all .25s ease-in;
+  -moz-transition: all .25s ease-in;
+  -o-transition: all .25s ease-in;
+  transition: all .25s ease-in;
+}
+
+a:hover {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+p {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1300px !important;
+  width: 100% !important;
+  padding: 0px 25px !important;
+}
+
+.xxl_sub_container {
+  width: 95%;
+  margin: 0 auto;
+}
+
+.lg_sub_container {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.sub_container {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.max_sub_container {
+  width: 85%;
+  margin: 0 auto;
+}
+
+/* global form controls styles */
+.form-control{
+  background-color: #38393a;
+  border: none !important;
+  box-shadow: inset 0 0 0 1px transparent;
+  color: #fff !important;
+  
+}
+.form-select{
+  background-color: #38393a;
+  border: none !important;
+  box-shadow: inset 0 0 0 1px transparent;
+  color: #fff !important;
+  background-image: url(../src/assets/SVGs/select-down.svg) !important;
+  background-size: 17px 32px !important;
+  
+}
+
+.form-control:focus {
+  color: #fff !important;
+  background-color: #38393a;
+}
+
+.rform-control::placeholder{
+background: #fff !important;
+  color: #000 !important;
+  
+}
+
+
+/**global scroll styles**/
+/* width */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #D5D5EF;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+/**global scroll styles**/
+
+.modal-backdrop {
+  --bs-backdrop-opacity: 0.8 !important;
+
+}
+
+
+/******************************************************RESPONSIVE CSS*******************************************************/
+
+/*
+
+ * Table of Contents:
+
+ * 	   - Media Queries
+
+ *   0 - media screen and (max-width: 1170px)
+
+ *   1 - media screen and (max-width: 1152px)
+
+ *   2 - media screen and (max-width: 1024px)
+
+ *   3 - media screen and (max-width: 992px)
+
+ *   4 - media screen and (max-width: 800px)
+
+ *   5 - media screen and (max-width: 768px)
+
+ *   6 - media screen and (max-width: 728px)
+
+ *   7 - media screen and (max-width: 640px)
+
+ *   8 - media screen and (max-width: 500px)
+
+ *   9 - media screen and (max-width: 480px)
+
+ *  10 - media screen and (max-width: 414px)
+
+ *  11 - media screen and (max-width: 375px)
+
+ *  12 - media screen and (max-width: 360px)
+
+ *  13 - media screen and (max-width: 320px)
+
+---------------------------------------------------------------------- */
+@media screen and (max-width:1200px) {
+  .container {
+    padding: 0px 25px !important;
+  }
+
+}
+

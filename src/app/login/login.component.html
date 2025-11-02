@@ -1,0 +1,27 @@
+<section class="loginSection">
+  <div class="container">
+    <div class="d-flex justify-content-center h-100">
+      <div class="card">
+        <div class="card-header">
+          <h3>Sign In</h3>
+          <!-- <p *ngIf="errorMessage" style="color: red;margin-bottom: 0px;">{{ errorMessage }}</p> -->
+        </div>
+        <div class="card-body">
+            <div class="mb-4">
+              <label class="mb-2"><span><img src="../../assets/SVGs/EMAIL.svg" style="height: 20px;"></span> Email</label>
+              <input type="text" [(ngModel)]="userEmail" class="form-control" (keydown)="onKeydown($event)" required >
+            </div>
+            <div class="mb-4">
+              <label class="mb-2"><span><img src="../../assets/SVGs/PASSWORD.svg" style="height: 20px;"></span>  Password</label>
+              <input [(ngModel)]="password" type="password" class="form-control" (keydown)="onKeydown($event)" required >
+            </div>
+           
+            <div class="form-group" style="margin-top: 38px;text-align: center;">
+              <button type="submit" (click)="onLogin()"  class="btn float-right login_btn">Login</button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</section>

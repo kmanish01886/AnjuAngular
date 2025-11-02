@@ -1,0 +1,279 @@
+<main class="bg-color d-none">
+
+
+
+  <!--new user page starts-->
+  <div class="d-none">
+    <!--title section starts-->
+    <section class="title_section pt-3">
+      <div class="container-fluid">
+        <div class="title">
+          <h3>New User/ Edit User</h3>
+        </div>
+      </div>
+    </section>
+    <!--title section ends-->
+
+
+    <!--horizontal form section starts-->
+    <section class="horizontal_form_section py-5">
+      <div class="container-fluid">
+        <form>
+
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Name</label>
+            <div class="col-sm-10">
+              <input type="email" class="form-control">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Email</label>
+            <div class="col-sm-10">
+              <input type="email" class="form-control">
+            </div>
+          </div>
+
+
+          <div class="row mb-3">
+            <label class="col-form-label col-sm-2 pt-0">Active</label>
+            <div class="col-sm-10">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="gridCheck1">
+
+              </div>
+
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-form-label col-sm-2 pt-0">Admin</label>
+            <div class="col-sm-10">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="gridCheck1">
+
+              </div>
+
+              <div class="note_wrapper pt-3">
+                <div class="note_title">
+                  <h5>Note :</h5>
+                </div>
+                <div class="note_listings">
+                  <ul class="list-unstyled m-0 p-0">
+                    <li>1. Can upload knowledge base</li>
+                    <li>2. Can manage users</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="save_btn text-end"><a href="javascript:void(0)">Save</a></div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+    <!--horizontal form section ends-->
+
+
+  </div>
+
+  <!--new user page ends-->
+</main>
+
+<main class="bg-color">
+  <!--new clients page starts-->
+
+  <!--title section starts-->
+  <section class="title_section pt-3">
+    <div class="container-fluid">
+      <!-- <div class="title"><h3>New Client/ Edit Client</h3></div> -->
+    </div>
+  </section>
+  <!--title section ends-->
+
+  <!--toolbar section starts-->
+  <section class="toolbar_section d-none">
+    <div class="container-fluid">
+      <div class="toolbar row mb-3">
+        <label class="col-sm-2 col-form-label">Client</label>
+        <div class="col-sm-3">
+          <input type="email" class="form-control" id="inputEmail3">
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--toolbar section ends-->
+
+  <!--client list header starts-->
+  <section class="list_header_section pt-5 pb-4">
+    <div class="container-fluid">
+      <div class="list_header">
+        <div class="common_heading">
+          <h3 class="m-0">Users
+            <span>({{userlist.length}})</span>
+          </h3>
+        </div>
+        <div class="btn"><a data-bs-toggle="modal" data-bs-target="#adduserModal">+ Add Users</a></div>
+      </div>
+    </div>
+  </section>
+  <!--client list header ends-->
+
+  <!--client table section starts-->
+  <section class="client_table_section py-1">
+    <div class="container-fluid">
+      <div class="table-responsive">
+        <table class="table table-stripedd table-hoverr">
+          <thead>
+            <tr>
+              <th scope="col" width="25%">Name</th>
+              <th scope="col" width="20%">Email</th>
+              <!-- <th>image</th> -->
+              <th scope="col" width="15%">Status</th>
+              <!-- <th scope="col" width="15%">Role</th> -->
+              <th scope="col" width="15%">Conversations</th>
+              <th scope="col" width="10%">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let items of userlist">
+              <td>{{items.UserName}}</td>
+              <td>{{items.UserEmail}}</td>
+              <!-- <td> <a >{{getUserProfileImage(items.UserId)}}</a></td> -->
+              <td>
+                <div [ngClass]="items.Status? 'active_status' : 'inactive_status' ">
+                  {{items.Status? 'Active' :
+                  'InActive'}}</div>
+              </td>
+              <!-- <td>{{items.Admin ? 'Admin':'User'}}</td> -->
+              <td>{{items.Conversations}}</td>
+              <td><a>
+                  <div class="edit-icon" data-bs-toggle="modal" data-bs-target="#adduserModal"
+                    (click)="EditUers(items.UserId)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M13.3369 3.62981C14.5075 2.45736 16.4063 2.45664 17.5779 3.62821L20.0697 6.12006C21.2313 7.28164 21.2434 9.16211 20.0968 10.3385L10.8637 19.8118C10.1111 20.5839 9.07893 21.0193 8.00114 21.0192L5.24899 21.0191C3.82761 21.0191 2.69248 19.8342 2.75226 18.413L2.87041 15.604C2.91254 14.6023 3.32884 13.653 4.03693 12.9438L13.3369 3.62981ZM16.1648 5.04349C15.7742 4.65297 15.1413 4.65321 14.7511 5.04403L13.2646 6.53272L17.1887 10.4568L18.6656 8.9415C19.0478 8.54936 19.0438 7.92254 18.6566 7.53535L16.1648 5.04349ZM5.45115 14.3581L11.8515 7.94801L15.7927 11.8892L9.43249 18.4148C9.05621 18.8008 8.54012 19.0185 8.00122 19.0185L5.24908 19.0184C4.9648 19.0184 4.73778 18.7814 4.74973 18.4971L4.86789 15.6881C4.88895 15.1873 5.0971 14.7126 5.45115 14.3581ZM20.5147 20.9459C21.0668 20.9459 21.5143 20.4981 21.5143 19.9456C21.5143 19.3931 21.0668 18.9452 20.5147 18.9452H14.393C13.8409 18.9452 13.3934 19.3931 13.3934 19.9456C13.3934 20.4981 13.8409 20.9459 14.393 20.9459H20.5147Z"
+                        fill="white" />
+                    </svg>
+                  </div>
+                </a></td>
+            </tr>
+            <tr *ngIf="userlist.length<=0">
+              <td colspan="5" class="text-center"> No Users Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <!--client table section ends-->
+
+  <!--new clients page ends-->
+
+  <!--add user popup starts-->
+  <div class="add_user_popup">
+    <!-- Modal -->
+    <div class="modal fade" id="adduserModal" tabindex="-1" data-bs-backdrop="static"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">{{this.userId
+              == 0 ? 'Add user' : 'Update user'}}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btnclose"
+              (click)="clear()"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-3">
+              <label class="col-sm-3 col-form-label">Profile</label>
+              <div class="col-sm-9">
+                <!-- <input type="file" class="form-control" [(ngModel)]="model.ProfileImage"> -->
+                <div class="file-wrapper">
+                  <div class="image--uploader">
+                    <div class="logo--image">
+                      <img *ngIf="selectedFile && !logoPreview" [src]="selectedFile" alt="">
+                      <img *ngIf="logoPreview" [src]="logoPreview" alt="Background Preview">
+                    </div>
+                    <div>
+                      <input type="file" class="form-control" (change)="onFileSelected($event)" accept=".jpg, .png">
+                      <img *ngIf="!this.selectedFile" src="../../assets/Images/upload.png" class="upload-icon" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-sm-3 col-form-label">Name</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" [(ngModel)]="model.name">
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-sm-3 col-form-label">Email</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" [(ngModel)]="model.email">
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label class="col-sm-3 col-form-label">Password</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" [(ngModel)]="model.password">
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-form-label col-sm-3 pt-0">Active</label>
+              <div class="col-sm-9">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="gridCheck1" [(ngModel)]="model.status">
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-form-label col-sm-3 pt-0">Role</label>
+              <div class="col-sm-9">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" [value]="1" [(ngModel)]="model.IsAdmin" name="Admin"
+                    id="admin">
+                  <label class="form-check-label" for="admin">Admin</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" [value]="0" [(ngModel)]="model.IsAdmin" name="Admin"
+                    id="user">
+                  <label class="form-check-label" for="user">User</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-sm-3"></div>
+              <div class="col-sm-9">
+                <div class="note_wrapper" *ngIf="model.IsAdmin == 1">
+                  <div class="note_title">
+                    <h5>Note :</h5>
+                  </div>
+                  <div class="note_listings">
+                    <ul class="list-unstyled m-0 p-0">
+                      <li>1. Can upload knowledge base</li>
+                      <li>2. Can manage users</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="save_btn text-end"><a href="javascript:void(0)" (click)="AddUpdateUsers()">{{this.userId
+                  == 0 ? 'Add' : 'Update'}}</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--add user popup ends-->
+</main>
